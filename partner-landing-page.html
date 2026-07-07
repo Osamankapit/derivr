@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deriv Master — Earn Commission as a Deriv Partner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#E2231A;
+    --red-deep:#B01810;
+    --ink:#141414;
+    --ink-soft:#4A4A4A;
+    --paper:#FFFFFF;
+    --paper-tint:#FAF7F5;
+    --line:#EAE3E0;
+    --gold:#C9971F;
+    --gold-tint:#FBF3DE;
+    --green:#1F7A4D;
+    --green-tint:#EAF6EF;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; font-family:'Inter',sans-serif; color:var(--ink); background:var(--paper);
+    line-height:1.5;
+  }
+  h1,h2,h3{font-family:'Manrope',sans-serif; margin:0;}
+  a{text-decoration:none;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 24px;}
+
+  /* ---------- NAV ---------- */
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 24px; border-bottom:1px solid var(--line);
+  }
+  .nav .brand{display:flex; align-items:center; gap:10px;}
+  .nav img.logo{height:34px; width:auto;}
+  .nav .cta-small{
+    background:var(--ink); color:#fff; padding:10px 18px; border-radius:6px;
+    font-weight:600; font-size:14px;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:
+      radial-gradient(900px 500px at 85% -10%, rgba(226,35,26,0.08), transparent 60%),
+      var(--paper-tint);
+    padding:64px 0 56px;
+    border-bottom:1px solid var(--line);
+  }
+  .hero-grid{display:grid; grid-template-columns:1.1fr 0.9fr; gap:48px; align-items:center;}
+  .eyebrow{
+    display:inline-block; font-size:12px; font-weight:700; letter-spacing:0.08em;
+    color:var(--red); text-transform:uppercase; margin-bottom:14px;
+  }
+  .hero h1{font-size:44px; font-weight:800; line-height:1.12; letter-spacing:-0.01em;}
+  .hero h1 span{color:var(--red);}
+  .hero p.lead{font-size:17px; color:var(--ink-soft); margin:18px 0 28px; max-width:46ch;}
+  .cta-row{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    display:inline-block; padding:15px 26px; border-radius:8px; font-weight:700; font-size:15px;
+    transition:transform 0.15s ease;
+  }
+  .btn:hover{transform:translateY(-1px);}
+  .btn-primary{background:var(--red); color:#fff;}
+  .btn-outline{background:transparent; color:var(--ink); border:1.5px solid var(--ink);}
+  .hero-note{margin-top:14px; font-size:12.5px; color:var(--ink-soft);}
+
+  .hero-card{
+    background:#fff; border:1px solid var(--line); border-radius:14px; padding:22px;
+    box-shadow:0 20px 45px -25px rgba(20,20,20,0.35);
+  }
+  .hero-card img{border-radius:8px; border:1px solid var(--line);}
+  .hero-card .cap{font-size:13px; color:var(--ink-soft); margin-top:12px; text-align:center;}
+
+  /* ---------- PROOF STRIP ---------- */
+  .proof-strip{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:16px;
+    padding:36px 0; border-bottom:1px solid var(--line);
+  }
+  .proof-item{text-align:center;}
+  .proof-item .num{font-family:'Manrope',sans-serif; font-weight:800; font-size:28px; color:var(--red);}
+  .proof-item .lbl{font-size:13px; color:var(--ink-soft); margin-top:4px;}
+
+  /* ---------- SECTION SHARED ---------- */
+  section.block{padding:64px 0;}
+  .section-head{max-width:640px; margin:0 auto 40px; text-align:center;}
+  .section-head .eyebrow{display:block;}
+  .section-head h2{font-size:30px; font-weight:800; margin-top:8px;}
+  .section-head p{color:var(--ink-soft); margin-top:12px; font-size:15.5px;}
+
+  /* ---------- HOW IT WORKS ---------- */
+  .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+  .step{background:var(--paper-tint); border:1px solid var(--line); border-radius:12px; padding:26px;}
+  .step .step-num{
+    width:34px; height:34px; border-radius:50%; background:var(--ink); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-weight:700; font-size:14px; margin-bottom:16px;
+  }
+  .step h3{font-size:17px; font-weight:700; margin-bottom:8px;}
+  .step p{font-size:14px; color:var(--ink-soft); margin:0;}
+
+  /* ---------- GOAL / POTENTIAL ---------- */
+  .goal-section{background:var(--ink); color:#fff;}
+  .goal-section .section-head p{color:#C9C9C9;}
+  .goal-section .eyebrow{color:var(--gold);}
+  .goal-card{
+    max-width:640px; margin:0 auto; background:#1E1E1E; border:1px solid #333;
+    border-radius:14px; padding:36px; text-align:center;
+  }
+  .goal-card .goal-figure{font-family:'Manrope',sans-serif; font-weight:800; font-size:48px; color:var(--gold);}
+  .goal-card .goal-sub{font-size:14px; color:#B8B8B8; margin-top:6px;}
+  .goal-card .disclaimer{
+    margin-top:22px; font-size:12px; color:#8C8C8C; border-top:1px solid #333; padding-top:16px;
+  }
+
+  /* ---------- TWO PATHS ---------- */
+  .paths{display:grid; grid-template-columns:1fr 1fr; gap:24px;}
+  .path-card{
+    border:1.5px solid var(--line); border-radius:14px; padding:32px; background:#fff;
+  }
+  .path-card.highlight{border-color:var(--red); background:#FFF8F7;}
+  .path-tag{
+    display:inline-block; font-size:11px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase;
+    padding:4px 10px; border-radius:99px; margin-bottom:14px;
+  }
+  .path-card.highlight .path-tag{background:var(--red); color:#fff;}
+  .path-card:not(.highlight) .path-tag{background:var(--gold-tint); color:var(--gold);}
+  .path-card h3{font-size:20px; font-weight:800; margin-bottom:10px;}
+  .path-card p{font-size:14.5px; color:var(--ink-soft); margin-bottom:22px;}
+  .path-card .btn{width:100%; text-align:center;}
+
+  /* ---------- FAQ ---------- */
+  .faq-item{border-bottom:1px solid var(--line); padding:20px 0;}
+  .faq-item h3{font-size:16px; font-weight:700; margin-bottom:8px;}
+  .faq-item p{font-size:14.5px; color:var(--ink-soft); margin:0;}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--paper-tint); border-top:1px solid var(--line); padding:40px 0 32px;}
+  footer .foot-top{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; margin-bottom:24px;}
+  footer img.logo{height:28px;}
+  footer .disclosure{font-size:12.5px; color:var(--ink-soft); line-height:1.7; max-width:820px;}
+  footer .disclosure strong{color:var(--ink);}
+
+  @media (max-width:800px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero h1{font-size:32px;}
+    .proof-strip{grid-template-columns:1fr; gap:22px;}
+    .steps{grid-template-columns:1fr;}
+    .paths{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="brand">
+      <img class="logo" src="assets/logo.jpeg" alt="Deriv Master logo">
+    </div>
+    <a class="cta-small" href="https://track.deriv.com/_g1GoEaT2VAEKPDwCg-6bwGNd7ZgqdRLk/1/" target="_blank" rel="noopener nofollow sponsored">Become a Partner</a>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Deriv Partner Program</span>
+        <h1>Earn commission from <span>referrals</span> — without trading yourself</h1>
+        <p class="lead">I share my real commission reports as a Deriv Partner below. You don't need any trading experience to get started — just a link to share.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://track.deriv.com/_g1GoEaT2VAEKPDwCg-6bwGNd7ZgqdRLk/1/" target="_blank" rel="noopener nofollow sponsored">Become a Partner →</a>
+          <a class="btn btn-outline" href="https://deriv.partners/rx?sidc=4F9D6C3D-5982-412F-B5B8-E8E963F73FA1&utm_campaign=dynamicworks&utm_medium=affiliate&utm_source=CU255684" target="_blank" rel="noopener nofollow sponsored">Open a Trading Account</a>
+        </div>
+        <p class="hero-note">This page contains my personal affiliate links. Trading involves risk — see full disclosure at the bottom.</p>
+      </div>
+      <div class="hero-card">
+        <img src="assets/earnings-proof.png" alt="Screenshot of my Deriv Partners dashboard showing May 2026 commission report">
+        <p class="cap">My actual Deriv Partners dashboard — May 2026</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="proof-strip">
+      <div class="proof-item">
+        <div class="num">$435.14</div>
+        <div class="lbl">Commission paid, May 2026</div>
+      </div>
+      <div class="proof-item">
+        <div class="num">$17.48</div>
+        <div class="lbl">Master Partner earnings, May 2026</div>
+      </div>
+      <div class="proof-item">
+        <div class="num">4</div>
+        <div class="lbl">Active traders under my link</div>
+      </div>
+    </div>
+  </div>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">How it works</span>
+        <h2>Three steps. No trading required.</h2>
+        <p>The Deriv Partner Program pays commission when people you refer trade on Deriv — you don't place a single trade yourself.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>Sign up as a partner</h3>
+          <p>Register through the partner link — it's free and takes a few minutes.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>Share your unique link</h3>
+          <p>Send your personal referral link to people interested in trading — friends, followers, or a community.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>Earn as they trade</h3>
+          <p>You receive commission based on the trading activity of the people you referred, paid out on a regular schedule.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block goal-section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Where this can go</span>
+        <h2>Growing your network compounds your commission</h2>
+        <p>My own numbers are still growing — here's a goal I'm working toward as my referral network expands.</p>
+      </div>
+      <div class="goal-card">
+        <div class="goal-figure">$1,000+/month</div>
+        <div class="goal-sub">Target as active referred traders grow</div>
+        <div class="disclaimer">
+          This is a personal goal, not a guaranteed or typical result. Actual commission depends on how many people you refer, how active they are, and factors outside your control. Current earnings shown on this page (the $435.14 / $17.48 figures above) do not guarantee future results for you or anyone else.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Pick your path</span>
+        <h2>Two ways to get involved</h2>
+      </div>
+      <div class="paths">
+        <div class="path-card highlight">
+          <span class="path-tag">Earn commission</span>
+          <h3>Become a Deriv Partner</h3>
+          <p>Get your own referral link and start earning commission from people you refer — no trading experience needed.</p>
+          <a class="btn btn-primary" href="https://track.deriv.com/_g1GoEaT2VAEKPDwCg-6bwGNd7ZgqdRLk/1/" target="_blank" rel="noopener nofollow sponsored">Become a Partner →</a>
+        </div>
+        <div class="path-card">
+          <span class="path-tag">Learn to trade</span>
+          <h3>Open a Deriv Trading Account</h3>
+          <p>Want to trade for yourself and learn along the way? Open an account and get started directly.</p>
+          <a class="btn btn-outline" href="https://deriv.partners/rx?sidc=4F9D6C3D-5982-412F-B5B8-E8E963F73FA1&utm_campaign=dynamicworks&utm_medium=affiliate&utm_source=CU255684" target="_blank" rel="noopener nofollow sponsored">Open an Account →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>Common questions</h2>
+      </div>
+      <div class="faqs">
+        <div class="faq-item">
+          <h3>Do I need to trade myself to earn commission?</h3>
+          <p>No. As a Deriv Partner, you earn commission based on the trading activity of people who sign up through your referral link — you don't need to place any trades yourself.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Is there a cost to become a partner?</h3>
+          <p>Signing up for the Deriv Partner Program is free.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Is $1,000/month guaranteed?</h3>
+          <p>No. That figure is a personal goal, not a promise. Commission depends entirely on the number and trading activity of people you refer, and results vary widely from person to person.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Is trading risky for the people I refer?</h3>
+          <p>Yes. Trading CFDs and derivatives carries a high level of risk and can result in the loss of invested capital. Anyone you refer should understand this before opening an account.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-top">
+        <img class="logo" src="assets/logo.jpeg" alt="Deriv Master logo">
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://track.deriv.com/_g1GoEaT2VAEKPDwCg-6bwGNd7ZgqdRLk/1/" target="_blank" rel="noopener nofollow sponsored">Become a Partner</a>
+        </div>
+      </div>
+      <p class="disclosure">
+        <strong>Affiliate disclosure:</strong> This page contains my personal Deriv affiliate and partner links. If you sign up through them, I may earn a commission at no extra cost to you.
+        <br><br>
+        <strong>Earnings disclaimer:</strong> The commission figures shown above ($435.14 and $17.48) are my actual results for May 2026 and are not typical or guaranteed. The $1,000/month figure is a personal goal, not a claim about what you or any other partner will earn. Commission depends on referral network size and the trading activity of referred users, which is outside anyone's control.
+        <br><br>
+        <strong>Risk warning:</strong> Trading CFDs and derivatives carries a high level of risk to your capital and may not be suitable for everyone. You could lose more than your initial deposit. This page is not financial advice — please do your own research and consider your risk tolerance before opening a trading account.
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>
